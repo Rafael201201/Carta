@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta para Juliana ♡</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- React & Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ff9ec2;
+            --soft-pink: #ffd4e5;
+            --deep-pink: #ff6b9d;
+            --cream: #fff5f7;
+            --warm-beige: #ffeef3;
+            --brown: #8b6f4a;
+            --snoopy-black: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8f0 50%, #ffd4e5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snoopy floating clouds background */
+        .clouds-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+            animation: floatCloud 60s infinite linear;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 1);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 10%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -20px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 120px;
+            height: 45px;
+            top: 30%;
+            left: -120px;
+            animation-delay: -20s;
+        }
+
+        .cloud2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 70px;
+            height: 45px;
+            top: -25px;
+            right: 15px;
+        }
+
+        .cloud3 {
+            width: 90px;
+            height: 35px;
+            top: 60%;
+            left: -90px;
+            animation-delay: -40s;
+        }
+
+        .cloud3::before {
+            width: 45px;
+            height: 45px;
+            top: -20px;
+            left: 12px;
+        }
+
+        .cloud3::after {
+            width: 55px;
+            height: 35px;
+            top: -18px;
+            right: 12px;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                left: -150px;
+            }
+            100% {
+                left: 110%;
+            }
+        }
+
+        /* Floating hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--primary-pink);
+            opacity: 0;
+            animation: floatHeart 15s infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Removed paw prints */
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 0;
+        }
+
+        /* Header with Snoopy */
+        .romantic-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .snoopy-heart {
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .snoopy-heart img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .snoopy-heart .heart-symbol {
+            font-size: 4rem;
+            color: var(--deep-pink);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .romantic-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .romantic-header .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--deep-pink);
+        }
+
+        /* Letter card */
+        .letter-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 157, 0.15),
+                0 0 0 1px rgba(255, 107, 157, 0.05);
+            position: relative;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            overflow: visible;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Snoopy decorative corners */
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 60px;
+            height: 60px;
+            background-color: transparent; 
+            background-image: url('./images/snoopy-top-left.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            animation: wiggle 3s infinite;
+        }
+
+        .letter-card::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 60px;
+            height: 60px;
+            background: transparent; 
+            background-image: url('./images/snoopy-bottom-right.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            animation: wiggle 3s infinite;   
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #4a4a4a;
+            margin: 2rem 0;
+            white-space: pre-wrap;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--deep-pink);
+            margin-top: 2rem;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            margin: 3rem 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--deep-pink);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .gallery-title::before,
+        .gallery-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+        }
+
+        .gallery-title::before {
+            left: 15%;
+            background-image: url('./images/snoopy-left.png');
+        }
+
+        .gallery-title::after {
+            right: 15%;
+            background-image: url('./images/snoopy-right.png');
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 157, 0.15),
+                inset 0 0 0 8px var(--soft-pink),
+                inset 0 0 0 10px white;
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+            transform: rotate(0deg);
+            position: relative;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 
+                0 20px 40px rgba(255, 107, 157, 0.25),
+                inset 0 0 0 8px var(--primary-pink),
+                inset 0 0 0 10px white;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-image: url('./images/snoopy-frame.png');
+            background-size: 70%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--warm-beige), var(--soft-pink));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--brown);
+            font-family: 'Caveat', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder::before {
+            content: '📸';
+            font-size: 3rem;
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-pink);
+            margin-top: 1rem;
+        }
+
+        /* Floating Music Icon */
+        .music-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .music-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+        }
+
+        .music-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        .music-icon.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+            }
+        }
+
+        /* Snoopy footer */
+        .snoopy-footer {
+            text-align: center;
+            padding: 2rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-pink);
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .romantic-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .letter-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .gallery-title::before,
+            .gallery-title::after {
+                display: none;
+            }
+
+            .music-icon {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .music-icon svg {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Clouds Background -->
+    <div class="clouds-bg">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // ==================== CONFIGURACIÓN: Edita aquí tus canciones ====================
+        const SONGS = [
+            {
+                title: "Tú",
+                artist: "Andres Cepeda",
+                url: "./music/Tú.mp3"  // Coloca tus archivos MP3 en la carpeta "music"
+            },
+            {
+                title: "Lo mejor que hay en mi vida",
+                artist: "Andres Cepeda",
+                url: "./music/lo-mejor-que-hay-en-mi-vida.mp3"
+            },
+            {
+                title: "Eres",
+                artist: "Café Tacvba",
+                url: "./music/Eres.mp3"
+            }  
+        ];
+
+        // ==================== CONFIGURACIÓN: Tus fotos ====================
+        const PHOTOS = [
+            {
+                src: "./photos/foto1.jpg", 
+                caption: "Mi lugar seguro ♡"
+            },
+            {
+                src: "./photos/foto2.jpg",
+                caption: "Eres mi coincidencia favorita ♡"
+            },
+            {
+                src: "./photos/foto3.jpg",
+                caption: "Mi lugar favorito es a tu lado ♡"
+            }
+        ];
+
+        // ==================== CONFIGURACIÓN: Tu carta ====================
+        const LETTER_TEXT = `Juli,
+Tú sabes que no soy muy bueno con las palabras, pero contigo siempre vale la pena intentar decir lo que siento.
+
+Desde que nos conocimos sentí una conexión especial, de esas que nacen sin forzarse. Me enamoré de ti de la forma más bonita y sincera, hablando, riéndonos y conociéndonos poco a poco. Y para mí eso a sido lo más valioso, porque fue de una forma inocente y real.
+
+Cada momento contigo, por corto que haya sido, ha significado mucho para mi, a tu lado me siento tranquilo y seguro, y eso te ha convertido en alguien muy especial para mí, eres con quien puedo ser yo mismo, contar lo que siento y no sentirme juzgado.
+
+Soy muy feliz de que la vida me haya presentado contigo, sin duda, eres mi coincidencia favorita.
+
+Solo quería que supieras que ocupas un lugar muy especial en mi corazón y que las palabras no pueden llegar a expresar lo mucho que siento por ti.`;
+
+        const SIGNATURE = "Con todo mi corazón, Rafael ♡";
+        // ==================== FIN DE CONFIGURACIÓN ====================
+
+        function LoveLetter() {
+            const [currentSong, setCurrentSong] = useState(0);
+            const [isPlaying, setIsPlaying] = useState(false);
+            const audioRef = useRef(null);
+
+             // Create floating hearts
+            useEffect(() => {
+                const heartsContainer = document.getElementById('floatingHearts');
+                const createHeart = () => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = '♡';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heartsContainer.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 15000);
+                };
+
+                const interval = setInterval(createHeart, 1000);
+                // Create initial hearts
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createHeart, i * 500);
+                }
+
+                return () => clearInterval(interval);
+            }, []);
+            
+
+            const handleToggleMusic = () => {
+                const audio = audioRef.current;
+                if (!audio) return;
+
+                if (isPlaying) {
+                    audio.pause();
+                    setIsPlaying(false);
+                } else {
+                    audio.src = SONGS[currentSong].url;
+                    audio.play().catch(err => {
+                        console.error("Error al reproducir:", err);
+                        alert("No se pudo reproducir la canción. Asegúrate de que el archivo existe en la carpeta 'music'");
+                    });
+                    setIsPlaying(true);
+                }
+            };
+
+            useEffect(() => {
+                const audio = audioRef.current;
+                if (!audio) return;
+
+                const handleEnded = () => {
+                    // Auto-play next song
+                    const nextIndex = (currentSong + 1) % SONGS.length;
+                    setCurrentSong(nextIndex);
+                    setTimeout(() => {
+                        audio.src = SONGS[nextIndex].url;
+                        audio.play().catch(err => console.error("Error al reproducir siguiente canción:", err));
+                        setIsPlaying(true);
+                    }, 500);
+                };
+
+                audio.addEventListener('ended', handleEnded);
+                return () => audio.removeEventListener('ended', handleEnded);
+            }, [currentSong]);
+
+            return (
+                <div className="container main-container">
+                    {/* Header */}
+                    <div className="romantic-header">
+                        <div className="snoopy-heart">
+                            <img src="./images/snoopy-header-left.png" alt="Snoopy" />
+                            <span className="heart-symbol">♡</span>
+                            <img src="./images/snoopy-header-right.png" alt="Snoopy" />
+                        </div>
+                        <h1>Carta a Juliana</h1>
+                        <p className="subtitle">Una carta desde el corazón</p>
+                    </div>
+
+                    {/* Letter */}
+                    <div className="row justify-content-center">
+                        <div className="col-lg-10">
+                            <div className="letter-card">
+                                <div className="letter-content">{LETTER_TEXT}</div>
+                                <div className="signature">{SIGNATURE}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Photo Gallery */}
+                    <div className="row justify-content-center">
+                        <div className="col-lg-10">
+                            <div className="photo-gallery">
+                                <h2 className="gallery-title">Fotos</h2>
+                                <div className="row">
+                                    {PHOTOS.map((photo, index) => (
+                                        <div key={index} className="col-md-4">
+                                            <div className="photo-frame">
+                                                {photo.src ? (
+                                                    <img src={photo.src} alt={photo.caption} />
+                                                ) : (
+                                                    <div className="photo-placeholder">
+                                                        Añade tu foto aquí ♡
+                                                    </div>
+                                                )}
+                                                <div className="photo-caption">{photo.caption}</div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Floating Music Icon */}
+                    <div 
+                        className={`music-icon ${isPlaying ? 'playing' : ''}`}
+                        onClick={handleToggleMusic}
+                        title={isPlaying ? 'Pausar música' : 'Reproducir música'}
+                    >
+                        {isPlaying ? (
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                            </svg>
+                        ) : (
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z" />
+                            </svg>
+                        )}
+                        </div>
+
+                    {/* Footer */}
+                    <div className="snoopy-footer">
+                        Hecho con mucho Amor por Rafael ♡
+                    </div>
+
+                    <audio ref={audioRef}/>
+                </div>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<LoveLetter />, document.getElementById('root'));
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
